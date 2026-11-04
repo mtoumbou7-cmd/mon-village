@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Découvrez les paysages et la vie de {{ nom_village }} en images.">
+    <title>Galerie — {{ nom_village }}</title>
+    <style>
+        :root {
+            --ink: #20352d;
+            --green: #376b50;
+            --paper: #f7f7f1;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        header {
+            padding: 1.25rem max(6vw, 1.25rem);
+            background: #fff;
+        }
+
+        .site-nav,
+        .menu {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .site-nav {
+            justify-content: space-between;
+        }
+
+        .site-nav a {
+            color: var(--ink);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .site-nav .brand {
+            color: var(--green);
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        a:hover,
+        a:focus-visible {
+            color: var(--green);
+            text-decoration: underline;
+        }
+
+        main {
+            width: min(1120px, 88vw);
+            margin: 3rem auto 4rem;
+        }
+
+        h1 {
+            margin-bottom: .5rem;
+            font-size: clamp(2rem, 5vw, 3.25rem);
+        }
+
+        .intro {
+            margin: 0 0 2rem;
+            color: #64736a;
+            line-height: 1.6;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+
+        figure {
+            margin: 0;
+            overflow: hidden;
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 8px 24px rgb(32 53 45 / 7%);
+        }
+
+        figure img {
+            display: block;
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        figcaption {
+            padding: 1rem 1.1rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 760px) {
+            .photo-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 520px) {
+            .site-nav {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .menu {
+                flex-wrap: wrap;
+            }
+
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="site-nav" aria-label="Navigation principale">
+            <a class="brand" href="{% url 'accueil:accueil_page' %}">{{ nom_village }}</a>
+            <div class="menu">
+                <a href="{% url 'accueil:accueil_page' %}">Accueil</a>
+                <a href="{% url 'accueil:a_propos' %}">À propos</a>
+                <a href="{% url 'accueil:galerie' %}" aria-current="page">Galerie</a>
+                <a href="{% url 'accueil:contact' %}">Contact</a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <h1>Galerie de {{ nom_village }}</h1>
+        <p class="intro">Quelques images pour découvrir les paysages, les lieux et les moments de vie du village.</p>
+        <section class="photo-grid" aria-label="Photos de {{ nom_village }}">
+            <figure>
+                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Paysage verdoyant traversé par un chemin" loading="lazy">
+                <figcaption>Paysages du village</figcaption>
+            </figure>
+            <figure>
+                <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Lac entouré de montagnes et de verdure" loading="lazy">
+                <figcaption>Nature et horizons</figcaption>
+            </figure>
+            <figure>
+                <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Groupe de personnes partageant un moment convivial" loading="lazy">
+                <figcaption>Moments de convivialité</figcaption>
+            </figure>
+            <figure>
+                <img src="https://images.unsplash.com/photo-1518005020951-ecc8e7b9b3b8?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Bâtiments et architecture" loading="lazy">
+                <figcaption>Architecture et patrimoine</figcaption>
+            </figure>
+            <figure>
+                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Sentier au milieu d’une forêt" loading="lazy">
+                <figcaption>Promenades en pleine nature</figcaption>
+            </figure>
+            <figure>
+                <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Soleil levant au-dessus d’un paysage" loading="lazy">
+                <figcaption>Les couleurs de nos paysages</figcaption>
+            </figure>
+        </section>
+    </main>
+</body>
+</html>

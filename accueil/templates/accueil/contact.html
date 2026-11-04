@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact — {{ nom_village }}</title>
+    <style>
+        body {
+            margin: 0;
+            background: #f7f7f1;
+            color: #20352d;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        header {
+            padding: 1.25rem max(6vw, 1.25rem);
+            background: #fff;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: #376b50;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+        }
+
+        main {
+            width: min(720px, 88vw);
+            margin: 4rem auto;
+        }
+
+        .contact-card {
+            padding: clamp(1.5rem, 5vw, 3rem);
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: 0 8px 24px rgb(32 53 45 / 7%);
+        }
+
+        h1 {
+            margin-top: 0;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #376b50;
+            outline-offset: 3px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav aria-label="Navigation principale">
+            <a href="{% url 'accueil:accueil_page' %}">{{ nom_village }}</a>
+            <div class="menu">
+                <a href="{% url 'accueil:accueil_page' %}">Accueil</a>
+                <a href="{% url 'accueil:a_propos' %}">À propos</a>
+                <a href="{% url 'accueil:galerie' %}">Galerie</a>
+                <a href="{% url 'accueil:contact' %}" aria-current="page">Contact</a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="contact-card">
+            <h1>Contacter {{ nom_village }}</h1>
+            <p>Pour toute question ou information, contactez la mairie du village.</p>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>À propos de {{ nom_village }}</title>
+</head>
+<body>
+    <nav aria-label="Navigation principale">
+        <a href="{% url 'accueil:accueil_page' %}">Accueil</a>
+        <a href="{% url 'accueil:a_propos' %}" aria-current="page">À propos</a>
+        <a href="{% url 'accueil:galerie' %}">Galerie</a>
+        <a href="{% url 'accueil:contact' %}">Contact</a>
+    </nav>
+    <main>
+        <h1>À propos de {{ Fanaye }}</h1>
+        <p>{{ Fanaye}} est un village où l’accueil et la convivialité font partie du quotidien. Habitants et visiteurs s’y retrouvent autour d’une vie locale chaleureuse.</p>
+        <p>Le village invite à prendre le temps de découvrir ses paysages, ses lieux de rencontre et les habitudes qui font son caractère. Chaque promenade est une occasion d’en apprendre un peu plus sur son environnement.</p>
+        <p>La vie de {{Fanaye}} s’appuie sur l’engagement de ses habitants et sur les moments partagés tout au long de l’année. Ces rencontres contribuent à préserver les traditions et à renforcer les liens entre les générations.</p>
+        <p>Que vous veniez pour une visite ou que vous souhaitiez mieux connaître la commune, nous vous invitons à parcourir le site et à découvrir les différentes facettes de {{ Fanaye }}.</p>
+        <p><a href="{% url 'accueil:accueil' %}">Retour à l’accueil</a></p>
+    </main>
+</body>
+</html>
